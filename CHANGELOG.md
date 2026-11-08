@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-11-08: Compatible Composer maintenance
+
+Updated production Composer lock.
+
+- 21 package updates, Laravel v13.38.0 to v13.40.0.
+- Existing composer.json requirements and PHP platform retained; no major package upgrades or database migrations.
+- Production source and npm locks preserved; isolated build, existing tests and candidate/public health gates passed (OK (139 tests, 5123 assertions)). Full locked Composer audit reports no advisories or abandoned packages.
+- Before lock SHA-256: `20b83b0fa5e1552d384e354334b3e0f22f790ae3c8efded67b2a731b1b917df9`.
+- After lock SHA-256: `1d88e486bfe3a36f343024658c30aeb5d2a5c6b26ecaddd23410ef84ea9f3380`.
+
+| Package | Previous | Updated |
+| --- | --- | --- |
+| doctrine/inflector | 2.1.0 | 2.1.1 |
+| filp/whoops | 2.18.7 | 2.19.2 |
+| guzzlehttp/guzzle | 8.3.0 | 8.3.1 |
+| laravel/framework | v13.38.0 | v13.40.0 |
+| league/commonmark | 2.10.4 | 2.10.7 |
+| nesbot/carbon | 3.15.0 | 3.15.1 |
+| nunomaduro/termwind | v2.4.0 | v2.4.1 |
+| paragonie/constant_time_encoding | v3.1.3 | v3.1.4 |
+| phpseclib/phpseclib | 4.0.2 | 4.0.3 |
+| phpunit/phpunit | 12.5.40 | 12.5.43 |
+| symfony/console | v8.1.9 | v8.1.11 |
+| symfony/css-selector | v8.1.6 | v8.1.10 |
+| symfony/finder | v8.1.8 | v8.1.11 |
+| symfony/mailer | v8.1.7 | v8.1.10 |
+| symfony/polyfill-intl-grapheme | v1.43.0 | v1.43.3 |
+| symfony/process | v8.1.9 | v8.1.10 |
+| symfony/service-contracts | v3.7.3 | v3.8.1 |
+| symfony/string | v8.1.9 | v8.1.10 |
+| symfony/translation | v8.1.5 | v8.1.11 |
+| symfony/translation-contracts | v3.7.1 | v3.8.1 |
+| vlucas/phpdotenv | v5.7.0 | v5.8.0 |
+
 ## [0.1.225] - 2026-11-07
 
 - Added the reviewed November 7 create-only batch: Golf VII versus cee'd JD, Clio IV TCe, Fiesta Mk7 1.25, manual-transmission inspection and equipment-evidence analysis.
