@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.228] - 2026-11-11
+
+- Added the reviewed November 11 create-only batch: Peugeot 208 versus Hyundai i20, Kia Rio UB, Dacia Sandero II, timing-belt evidence inspection and mileage-evidence market analysis.
+- Added five visually reviewed 1280x720 WebP editorial covers. No schema migration or compatibility change is required.
+
 ## [0.1.227] - 2026-11-10
 
 - Added the reviewed November 10 create-only batch: Peugeot 208 versus Hyundai i20, Kia Rio UB, Dacia Sandero II, timing-belt evidence inspection and mileage-evidence market analysis.
