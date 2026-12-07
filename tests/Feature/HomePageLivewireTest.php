@@ -26,9 +26,14 @@ class HomePageLivewireTest extends TestCase
             ->assertSee($published->title)
             ->assertDontSee($draft->title)
             ->assertSee('<link rel="canonical" href="'.route('home').'">', false)
-            ->assertSee('<meta name="color-scheme" content="light">', false);
+            ->assertSee('<meta name="color-scheme" content="light">', false)
+            ->assertSee('<title>Polovni automobili: oglasi, procena cene i poređenje | AutoIQ</title>', false);
+
+        $this->get(route('listings.index'))->assertOk()
+            ->assertSee('<title>Auto oglasi i analiza tržišta | AutoIQ</title>', false);
 
         $this->get(route('home', ['brand' => $published->brand]))->assertOk()
+            ->assertDontSee('<title>Polovni automobili: oglasi, procena cene i poređenje | AutoIQ</title>', false)
             ->assertSee('<meta name="robots" content="noindex,follow">', false)
             ->assertSee('<link rel="canonical" href="'.route('home').'">', false);
     }

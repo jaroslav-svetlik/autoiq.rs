@@ -37,8 +37,8 @@ class BlogPostSeoOverrides
     {
         return [
             'automatski-menjac-kod-polovnjaka-sta-proveriti-pre-probne-voznje' => [
-                'meta_title' => 'Kako proveriti automatski menjač pre kupovine',
-                'meta_description' => 'Checklist za proveru automatskog menjača: hladan start, D/R kašnjenje, trzaji, DSG, CVT, servis ulja, dijagnostika i kada odustati.',
+                'meta_title' => 'Kako proveriti automatski menjač pre kupovine (DSG, CVT)',
+                'meta_description' => 'Provera automatskog menjača na probnoj vožnji: hladan start, kašnjenje D/R, trzaji, proklizavanje i greške u dijagnostici. Kada odustati od kupovine.',
                 'brief' => [
                     'label' => 'Brza checklist',
                     'heading' => 'Kako proveriti automatski menjač na probnoj vožnji',
@@ -50,8 +50,8 @@ class BlogPostSeoOverrides
                 ],
             ],
             'najbolji-polovni-automobili-do-10000-evra' => [
-                'meta_title' => 'Najbolji polovni automobili do 10.000 evra u Srbiji',
-                'meta_description' => 'Vodič za polovan auto do 10.000 evra: modeli koji imaju smisla, šta proveriti, kada birati benzin, dizel ili hibrid i gde nastaju skupi rizici.',
+                'meta_title' => 'Koji auto kupiti do 10.000 €? 10 modela koji imaju smisla',
+                'meta_description' => 'Golf 7, Octavia, Yaris Hybrid, Jazz, Ceed, i30 i drugi: koji polovni auto do 10.000 evra ima smisla u Srbiji i kada preskočiti povoljan oglas.',
                 'brief' => [
                     'label' => 'Budžet 10.000 €',
                     'heading' => 'Prvo izdvojite miran primerak, pa tek onda marku',

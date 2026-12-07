@@ -28,7 +28,7 @@ class ShowPage extends PageComponent
 
     protected function title(): string
     {
-        return (BlogPostSeoOverrides::metaTitle($this->blogPost->slug) ?: $this->blogPost->meta_title ?: $this->blogPost->title).' | AutoIQ Blog';
+        return (BlogPostSeoOverrides::metaTitle($this->blogPost->slug) ?: $this->blogPost->meta_title ?: $this->blogPost->title).' | AutoIQ';
     }
 
     protected function meta(): array

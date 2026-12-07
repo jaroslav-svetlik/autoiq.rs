@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.230] - 2026-12-07
+
+- Search Console CTR: new home page title and description (only the unfiltered home page; `/oglasi` and filtered views keep their titles).
+- Updated meta overrides for the "do 10.000 evra" and automatic-gearbox guides; blog article title suffix shortened from "| AutoIQ Blog" to "| AutoIQ". No schema migration.
+
 ## [0.1.229] - 2026-11-29
 
 - Added the reviewed November 29 create-only batch: Fiat 500 versus Micra K13, Citroen C3 II, Mitsubishi Space Star, imported-vehicle document inspection and origin-evidence market analysis.

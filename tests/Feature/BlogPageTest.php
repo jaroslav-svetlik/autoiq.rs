@@ -182,10 +182,10 @@ class BlogPageTest extends TestCase
 
         $this->get(route('blog.show', $post))
             ->assertOk()
-            ->assertSee('<title>Kako proveriti automatski menjač pre kupovine | AutoIQ Blog</title>', false)
-            ->assertSee('Checklist za proveru automatskog menjača', false)
+            ->assertSee('<title>Kako proveriti automatski menjač pre kupovine (DSG, CVT) | AutoIQ</title>', false)
+            ->assertSee('Provera automatskog menjača na probnoj vožnji', false)
             ->assertSee('Kako proveriti automatski menjač na probnoj vožnji')
-            ->assertSee('D/R kašnjenje');
+            ->assertSee('kašnjenje D/R');
     }
 
     public function test_home_page_links_to_blog_and_sitemap_includes_articles(): void
