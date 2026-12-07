@@ -4,6 +4,7 @@
 
 - Search Console CTR: new home page title and description (only the unfiltered home page; `/oglasi` and filtered views keep their titles).
 - Updated meta overrides for the "do 10.000 evra" and automatic-gearbox guides; blog article title suffix shortened from "| AutoIQ Blog" to "| AutoIQ". No schema migration.
+- Security: laravel/framework 13.40.0 -> 13.45.0 and Symfony 8.1 patch releases (http-kernel, routing, mailer, html-sanitizer and related) to clear 22 composer audit advisories. Symfony stays on 8.1.
 
 ## [0.1.229] - 2026-11-29
 
