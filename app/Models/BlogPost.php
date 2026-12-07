@@ -138,10 +138,18 @@ class BlogPost extends Model
                 ->filter()
                 ->values();
 
+            $question = trim((string) str($lines->shift() ?? '')->after('FAQ:'));
+            $answer = $lines->implode(' ');
+
+            // Some posts put the question and its answer on one line: split after the first "?".
+            if ($answer === '' && preg_match('/^(.+?\?)\s+(\S.*)$/u', $question, $matches)) {
+                [$question, $answer] = [trim($matches[1]), trim($matches[2])];
+            }
+
             return [
                 'type' => 'faq',
-                'question' => trim((string) str($lines->shift() ?? '')->after('FAQ:')),
-                'answer' => $lines->implode(' '),
+                'question' => $question,
+                'answer' => $answer,
             ];
         }
 

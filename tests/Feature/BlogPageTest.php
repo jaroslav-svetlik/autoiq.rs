@@ -234,6 +234,18 @@ class BlogPageTest extends TestCase
             ->assertSee($priority->title);
     }
 
+    public function test_single_line_faq_is_split_into_question_and_answer(): void
+    {
+        $post = new BlogPost([
+            'content' => "Uvod.\n\nFAQ: Da li je Golf 7 bolji od Audi A3? Golf 7 je često racionalniji izbor.\n\nFAQ: Šta proveriti?\nDPF i EGR.",
+        ]);
+
+        $this->assertSame([
+            ['question' => 'Da li je Golf 7 bolji od Audi A3?', 'answer' => 'Golf 7 je često racionalniji izbor.'],
+            ['question' => 'Šta proveriti?', 'answer' => 'DPF i EGR.'],
+        ], $post->faqItems()->all());
+    }
+
     public function test_robots_txt_points_to_sitemap(): void
     {
         $this->assertStringContainsString(
