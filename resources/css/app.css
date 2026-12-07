@@ -559,9 +559,19 @@
 .listing-seller span { font-size: 12px; }
 .card-arrow { width: 38px; height: 38px; border: 1px solid var(--noir-line-2); background: transparent; color: var(--noir-text); transition: .25s; }
 .card-arrow:hover, .listing-card:hover .card-arrow { border-color: var(--noir-lime); background: var(--noir-lime); color: #0a0c10; transform: rotate(-45deg); }
-.is-list .listing-body { padding: 22px; }
+/* List mode: a real row, small photo left and content right. */
+.listing-grid.is-list { gap: 14px; }
+.is-list .listing-card { display: grid; grid-template-columns: 260px minmax(0, 1fr); border-radius: 20px; }
+.is-list .listing-card:hover { transform: translateY(-3px); }
+.is-list .listing-photo { aspect-ratio: auto; height: 100%; min-height: 195px; }
+.is-list .listing-photo::after { display: none; }
+.is-list .listing-body { padding: 20px 24px; }
+.is-list .listing-heading { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .is-list .listing-heading h3 { font-size: 22px; }
-.is-list .listing-price { font-size: 30px; }
+.is-list .listing-price { flex-shrink: 0; font-size: 28px; white-space: nowrap; }
+.is-list .listing-score { max-width: 420px; margin-top: 12px; }
+.is-list .listing-description { display: -webkit-box; margin-top: 12px; color: var(--noir-muted); font-size: 13.5px; line-height: 1.55; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.is-list .listing-bottom { padding-top: 14px; }
 .catalog-pagination > p { color: var(--noir-muted); }
 .empty-results .feature-icon { margin-inline: auto; }
 
@@ -632,6 +642,7 @@
 .catalog-hero-model .hero-intro { font-size: 17px; max-width: 560px; }
 
 @media (max-width: 1199px) {
+    .is-list .listing-card { grid-template-columns: 220px minmax(0, 1fr); }
     .hero-content { grid-template-columns: minmax(0, 1fr) 340px; }
     .catalog-layout { grid-template-columns: 220px minmax(0, 1fr); }
     .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -686,6 +697,10 @@
     .listing-bottom { justify-content: flex-end; padding-top: 10px; }
     .card-arrow { width: 32px; height: 32px; }
     .is-list .listing-card { grid-template-columns: 128px minmax(0, 1fr); }
+    .is-list .listing-photo { min-height: 0; }
+    .is-list .listing-body { padding: 13px 14px; }
+    .is-list .listing-heading { flex-direction: column; gap: 8px; }
+    .is-list .listing-description { display: none; }
     .is-list .listing-heading h3 { font-size: 16px; }
     .is-list .listing-price { font-size: 22px; }
     .drive-banner-content { padding: 24px 20px; }
