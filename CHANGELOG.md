@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.231] - 2026-12-07
+
+- Equipment filter ignores nested arrays sent by crafted Livewire/URL requests instead of failing with "Array to string conversion" (500).
+- Crafted Livewire updates that target file uploads or missing public properties now get 400 and are logged as warnings instead of 500 errors. No schema migration.
+
 ## [0.1.230] - 2026-12-07
 
 - Search Console CTR: new home page title and description (only the unfiltered home page; `/oglasi` and filtered views keep their titles).

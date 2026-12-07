@@ -288,7 +288,9 @@ class IndexPage extends PageComponent
     {
         $allowed = array_keys(Listing::equipmentKeyMap());
 
+        // Crafted requests can send nested arrays; only scalar keys can be valid equipment.
         return collect($equipment)
+            ->filter(fn (mixed $key) => is_string($key) || is_int($key))
             ->map(fn (mixed $key) => (string) $key)
             ->filter(fn (string $key) => in_array($key, $allowed, true))
             ->unique()

@@ -8,7 +8,10 @@ use App\Livewire\Pages\Listings\IndexPage;
 use App\Models\Listing;
 use App\Models\SavedSearch;
 use App\Models\User;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Exceptions\PublicPropertyNotFoundException;
+use Livewire\Features\SupportFileUploads\MissingFileUploadsTraitException;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -80,6 +83,34 @@ class HomePageLivewireTest extends TestCase
             ->assertViewHas('listings', fn ($items) => $items->total() === 1 && $items->first()->id === $cheapest->id)
             ->set('search', 'NePostojiModel999')
             ->assertSee('Nema rezultata');
+    }
+
+    public function test_equipment_filter_ignores_nested_arrays_from_crafted_requests(): void
+    {
+        Livewire::test(HomePage::class)
+            ->set('equipment', [['navigation'], 'navigation', ['a' => ['b']], 'not-a-key'])
+            ->assertSet('equipment', ['navigation']);
+
+        $this->get(route('home', ['equipment' => [['navigation'], 'navigation']]))->assertOk();
+    }
+
+    public function test_crafted_livewire_payload_exceptions_return_bad_request(): void
+    {
+        $handler = $this->app->make(ExceptionHandler::class);
+        $component = new class
+        {
+            public function getName(): string
+            {
+                return 'pages.home-page';
+            }
+        };
+
+        foreach ([
+            new PublicPropertyNotFoundException('newFolderName', 'pages.home-page'),
+            new MissingFileUploadsTraitException($component),
+        ] as $exception) {
+            $this->assertSame(400, $handler->render(request(), $exception)->getStatusCode());
+        }
     }
 
     public function test_changing_brand_clears_an_incompatible_model(): void
