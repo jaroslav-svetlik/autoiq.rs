@@ -5,7 +5,7 @@
             <div class="hero-copy">
                 <nav aria-label="Putanja" class="text-xs text-muted mb-3"><a href="{{ route('home') }}" wire:navigate>Početna</a><span class="mx-2">›</span><span class="text-ink">Uporedi automobile</span></nav>
                 <h1>Uporedi automobile</h1>
-                <p class="hero-intro">Izaberi dva modela i pročitaj AutoIQ poređenje: motori i menjači, troškovi održavanja, prostor i šta proveriti pre kupovine polovnjaka. Trenutno {{ $comparisonCount }} poređenja za {{ count($cars) }} modela.</p>
+                <p class="hero-intro">Izaberi dva modela i pročitaj AutoIQ poređenje: motori i menjači, troškovi održavanja, prostor i šta proveriti pre kupovine polovnjaka. Trenutno {{ \App\Support\Comparisons\ModelComparisonCatalog::countLabel($comparisonCount) }} za {{ count($cars) }} modela.</p>
             </div>
         </div>
     </section>

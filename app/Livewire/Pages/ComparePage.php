@@ -53,7 +53,7 @@ class ComparePage extends PageComponent
 
     protected function title(): string
     {
-        return "Uporedi automobile: {$this->catalog->comparisons()->count()} poređenja polovnih modela | AutoIQ";
+        return 'Uporedi automobile: '.ModelComparisonCatalog::countLabel($this->catalog->comparisons()->count()).' polovnih modela | AutoIQ';
     }
 
     protected function meta(): array

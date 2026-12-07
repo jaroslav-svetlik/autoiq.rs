@@ -207,6 +207,14 @@ class ModelComparisonCatalog
         return ['key' => self::key($brand ?? '', $model), 'label' => $label];
     }
 
+    /** Serbian count agreement: 1, 21, 161 poređenje; 2, 5, 11, 112 poređenja. */
+    public static function countLabel(int $count): string
+    {
+        $word = $count % 10 === 1 && $count % 100 !== 11 ? 'poređenje' : 'poređenja';
+
+        return "{$count} {$word}";
+    }
+
     public static function key(string $brand, string $model): string
     {
         $model = self::MODEL_ALIASES[Str::lower($model)] ?? $model;

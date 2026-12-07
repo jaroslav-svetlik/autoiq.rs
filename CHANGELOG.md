@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.233] - 2026-12-07
+
+- `/uporedi`: Serbian count agreement in the title and intro ("161 poređenje", not "161 poređenja"). No schema migration.
+
 ## [0.1.232] - 2026-12-07
 
 - New `/uporedi` page ("Uporedi automobile"): pick two models and get the AutoIQ comparison article for them, or each model's comparisons when there is no direct one. Built from published "Poređenje modela" posts; car names in titles are normalised to model families (brand + model, without engine/generation codes).

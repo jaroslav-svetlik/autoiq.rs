@@ -40,6 +40,10 @@ class ComparePageTest extends TestCase
             ModelComparisonCatalog::carsFromTitle('Mazda3 BP 2.0, Citroën C3 ili Nissan Qashqai 2022-2023: test'),
         );
         $this->assertSame([], ModelComparisonCatalog::carsFromTitle('Porodični SUV polovnjaci: šta kupiti'));
+
+        $this->assertSame('161 poređenje', ModelComparisonCatalog::countLabel(161));
+        $this->assertSame('111 poređenja', ModelComparisonCatalog::countLabel(111));
+        $this->assertSame('3 poređenja', ModelComparisonCatalog::countLabel(3));
     }
 
     public function test_compare_page_lists_comparisons_by_segment_and_is_indexable(): void
