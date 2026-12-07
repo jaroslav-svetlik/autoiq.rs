@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.232] - 2026-12-07
+
+- New `/uporedi` page ("Uporedi automobile"): pick two models and get the AutoIQ comparison article for them, or each model's comparisons when there is no direct one. Built from published "Poređenje modela" posts; car names in titles are normalised to model families (brand + model, without engine/generation codes).
+- Lists popular comparisons (models with landing pages) and all comparisons grouped by vehicle type; links to model landing pages. Indexable without parameters, `noindex` with a selection, canonical `/uporedi`.
+- Linked from the header, mobile menu, footer, sitemap and from every comparison article. No schema migration.
+
 ## [0.1.231] - 2026-12-07
 
 - Equipment filter ignores nested arrays sent by crafted Livewire/URL requests instead of failing with "Array to string conversion" (500).

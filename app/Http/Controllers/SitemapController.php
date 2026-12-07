@@ -6,6 +6,7 @@ use App\Enums\ListingStatus;
 use App\Models\BlogPost;
 use App\Models\DealerProfile;
 use App\Models\Listing;
+use App\Support\Comparisons\ModelComparisonCatalog;
 use App\Support\Seo\VehicleLandingPages;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -42,6 +43,10 @@ class SitemapController extends Controller
             [
                 'loc' => route('listings.index'),
                 'lastmod' => $this->lastmod($latestListingUpdate),
+            ],
+            [
+                'loc' => route('compare'),
+                'lastmod' => $this->lastmod(BlogPost::query()->published()->where('category', ModelComparisonCatalog::CATEGORY)->max('updated_at')),
             ],
             [
                 'loc' => route('contact'),

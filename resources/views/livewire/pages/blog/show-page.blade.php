@@ -166,6 +166,15 @@
                 @endif
             </div>
 
+            @if($blogPost->category === \App\Support\Comparisons\ModelComparisonCatalog::CATEGORY)
+                <div class="panel p-6" data-compare-cta>
+                    <div class="data-kicker">Uporedi automobile</div>
+                    <h2 class="mt-2 font-display text-2xl font-bold text-ink">Poredi druge modele</h2>
+                    <p class="mt-3 text-sm leading-7 text-muted">Izaberi dva modela i pronađi AutoIQ poređenje za njih.</p>
+                    <a href="{{ route('compare') }}" wire:navigate class="btn-primary mt-5 block text-center">Uporedi automobile</a>
+                </div>
+            @endif
+
             @if($blogPost->category)
                 <div class="panel p-6">
                     <div class="data-kicker">Tema</div>

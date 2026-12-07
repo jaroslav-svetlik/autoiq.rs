@@ -76,6 +76,7 @@
                     </a>
                     <nav class="desktop-nav" aria-label="Glavna navigacija" data-desktop-primary-nav>
                         <a href="{{ route('home') }}" wire:navigate class="nav-link {{ $listingBrowseIsActive ? 'is-active' : '' }}">Oglasi</a>
+                        <a href="{{ route('compare') }}" wire:navigate class="nav-link {{ request()->routeIs('compare') ? 'is-active' : '' }}">Uporedi</a>
                         <a href="{{ route('blog.index') }}" wire:navigate class="nav-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
                         <a href="{{ route('contact') }}" wire:navigate class="nav-link {{ request()->routeIs('contact') ? 'is-active' : '' }}">Kontakt</a>
                     </nav>
@@ -141,6 +142,7 @@
 
                             <nav class="mt-4 grid gap-2" aria-label="Mobilna navigacija" data-mobile-primary-nav>
                                 <a href="{{ route('home') }}" wire:navigate class="btn-ghost justify-start {{ $listingBrowseIsActive ? $navActiveClass : '' }}">Oglasi</a>
+                                <a href="{{ route('compare') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('compare') ? $navActiveClass : '' }}">Uporedi automobile</a>
                                 <a href="{{ route('blog.index') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('blog.*') ? $navActiveClass : '' }}">Blog</a>
                                 <a href="{{ route('contact') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('contact') ? $navActiveClass : '' }}">Kontakt</a>
                             </nav>
@@ -194,6 +196,7 @@
                     </div>
                     <div><h2>Brzi linkovi</h2>
                         <a href="{{ route('home') }}" wire:navigate>Oglasi</a>
+                        <a href="{{ route('compare') }}" wire:navigate>Uporedi automobile</a>
                         <a href="{{ route('blog.index') }}" wire:navigate>Blog i saveti</a>
                         <a href="{{ route('privacy') }}" wire:navigate>Politika privatnosti</a>
                         <a href="{{ route('terms') }}" wire:navigate>Uslovi korišćenja</a>
