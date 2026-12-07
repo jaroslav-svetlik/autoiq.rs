@@ -98,7 +98,10 @@ class ImportGuidesPageTest extends TestCase
             self::SWEDEN_KEPT => 'Uvoz auta iz Švedske: kada uredan servis traži proveru korozije i opreme',
             self::SWEDEN_DUPLICATE => 'Uvoz auta iz Švedske: kada uredna bezbednost traži proveru zime',
         ] as $slug => $title) {
-            BlogPost::factory()->create(['slug' => $slug, 'title' => $title, 'category' => 'Analiza tržišta']);
+            // BlogPostObserver derives the slug from the title on create; production slugs are longer, so pin them.
+            BlogPost::factory()->create(['title' => $title, 'category' => 'Analiza tržišta'])
+                ->forceFill(['slug' => $slug])
+                ->saveQuietly();
         }
     }
 }
