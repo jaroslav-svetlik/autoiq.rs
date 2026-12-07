@@ -3,6 +3,7 @@
         <img class="hero-image" src="{{ asset('images/alpine-drive.webp') }}" alt="" fetchpriority="high" width="2172" height="724">
         <div class="container-frame hero-content">
             <div class="hero-copy">
+                <span class="hero-pill"><span class="hero-pulse" aria-hidden="true"></span>{{ number_format($publishedCount, 0, ',', '.') }} aktivnih oglasa · AutoIQ procena za svaki</span>
                 <p class="hero-eyebrow">PRONAĐI. UPOREDI. VOZI.</p>
                 <h1>{{ $pageHeading }}</h1>
                 <p class="hero-intro">{{ $pageIntro }}</p>
@@ -12,6 +13,21 @@
                     <div><span class="feature-icon"><x-icon name="users" /></span><span><b>Sve na jednom mestu</b><small>Vaša sledeća vožnja</small></span></div>
                 </div>
             </div>
+
+            @if($heroListing)
+                @php($heroScore = max(0, min(100, (int) $heroListing->autoiq_score)))
+                <a href="{{ route('listings.show', $heroListing) }}" wire:navigate class="iq-card" aria-label="AutoIQ procena: {{ $heroListing->brand }} {{ $heroListing->model }}, {{ $heroListing->scoreLabel() }}">
+                    <div class="iq-head"><span>AutoIQ procena</span><span>{{ $heroScore }}/100</span></div>
+                    <div class="iq-car">
+                        <img src="{{ $heroListing->primaryImageUrl() }}" alt="" width="92" height="64" loading="lazy">
+                        <div><b>{{ $heroListing->brand }} {{ $heroListing->model }}</b><small>{{ $heroListing->year }} · {{ number_format($heroListing->mileage, 0, ',', '.') }} km · {{ $heroListing->city }}</small></div>
+                    </div>
+                    <div class="iq-price"><strong>{{ number_format($heroListing->price, 0, ',', '.') }} €</strong><span class="iq-verdict">● {{ $heroListing->scoreLabel() }}</span></div>
+                    <div class="iq-meter" aria-hidden="true"><i style="left: {{ $heroScore }}%"></i></div>
+                    <div class="iq-scale" aria-hidden="true"><span>Precenjeno</span><span>Realno</span><span>Dobra kupovina</span></div>
+                    <span class="iq-link">Pogledaj oglas<x-icon name="arrow" /></span>
+                </a>
+            @endif
         </div>
     </section>
 
@@ -29,6 +45,12 @@
             </details>
             <button type="submit" class="btn-primary quick-submit" x-on:click="scrollToResults()"><x-icon name="search" />Pronađi automobile<x-icon name="arrow" /></button>
         </form>
+        <nav class="search-hints" aria-label="Popularne pretrage">
+            <span>Istraži:</span>
+            <a href="{{ route('compare') }}" wire:navigate>Uporedi modele</a>
+            <a href="{{ route('imports') }}" wire:navigate>Uvoz automobila</a>
+            <a href="{{ route('blog.index') }}" wire:navigate>Vodiči za kupovinu</a>
+        </nav>
 
         @if(!empty($landingHighlights))
             <section class="grid gap-4 md:grid-cols-3 mb-6">@foreach($landingHighlights as $highlight)<div class="panel-soft p-4 text-sm leading-7">{{ $highlight }}</div>@endforeach</section>

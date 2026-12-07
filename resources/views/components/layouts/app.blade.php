@@ -46,7 +46,7 @@
         <meta name="twitter:image" content="{{ $image }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
         @production
             <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TMX1CMMRS"></script>
             <script>
@@ -77,6 +77,7 @@
                     <nav class="desktop-nav" aria-label="Glavna navigacija" data-desktop-primary-nav>
                         <a href="{{ route('home') }}" wire:navigate class="nav-link {{ $listingBrowseIsActive ? 'is-active' : '' }}">Oglasi</a>
                         <a href="{{ route('compare') }}" wire:navigate class="nav-link {{ request()->routeIs('compare') ? 'is-active' : '' }}">Uporedi</a>
+                        <a href="{{ route('imports') }}" wire:navigate class="nav-link {{ request()->routeIs('imports') ? 'is-active' : '' }}">Uvoz</a>
                         <a href="{{ route('blog.index') }}" wire:navigate class="nav-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
                         <a href="{{ route('contact') }}" wire:navigate class="nav-link {{ request()->routeIs('contact') ? 'is-active' : '' }}">Kontakt</a>
                     </nav>
@@ -143,6 +144,7 @@
                             <nav class="mt-4 grid gap-2" aria-label="Mobilna navigacija" data-mobile-primary-nav>
                                 <a href="{{ route('home') }}" wire:navigate class="btn-ghost justify-start {{ $listingBrowseIsActive ? $navActiveClass : '' }}">Oglasi</a>
                                 <a href="{{ route('compare') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('compare') ? $navActiveClass : '' }}">Uporedi automobile</a>
+                                <a href="{{ route('imports') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('imports') ? $navActiveClass : '' }}">Uvoz automobila</a>
                                 <a href="{{ route('blog.index') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('blog.*') ? $navActiveClass : '' }}">Blog</a>
                                 <a href="{{ route('contact') }}" wire:navigate class="btn-ghost justify-start {{ request()->routeIs('contact') ? $navActiveClass : '' }}">Kontakt</a>
                             </nav>
@@ -177,13 +179,13 @@
 
             @if (session('status'))
                 <div class="container-frame pt-6">
-                    <div class="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-700">
+                    <div class="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
                         {{ session('status') }}
                     </div>
                 </div>
             @endif
 
-            <main id="main-content" class="site-main {{ request()->routeIs('home', 'listings.index', 'listings.model', 'blog.index') ? '' : 'container-frame py-8 sm:py-10' }}">
+            <main id="main-content" class="site-main {{ request()->routeIs('home', 'listings.index', 'listings.model', 'blog.index', 'compare', 'imports') ? '' : 'container-frame py-8 sm:py-10' }}">
                 {{ $slot }}
             </main>
 
@@ -219,6 +221,7 @@
                         <a href="{{ route('blog.index') }}" wire:navigate class="btn-secondary">Istražite AutoIQ Blog <x-icon name="arrow" /></a>
                     </div>
                 </div>
+                <div class="container-frame footer-wordmark" aria-hidden="true">AutoIQ</div>
             </footer>
         </div>
 

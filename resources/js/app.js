@@ -88,6 +88,36 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    window.Alpine.data('articleReader', () => ({
+        progress: 0,
+        frame: null,
+        get progressStyle() { return `transform: scaleX(${this.progress})`; },
+        init() {
+            this.onScroll = () => {
+                if (this.frame) return;
+                this.frame = requestAnimationFrame(() => { this.frame = null; this.update(); });
+            };
+            window.addEventListener('scroll', this.onScroll, { passive: true });
+            this.update();
+        },
+        destroy() { window.removeEventListener('scroll', this.onScroll); },
+        update() {
+            const prose = this.$refs.prose;
+            if (!prose) return;
+            const rect = prose.getBoundingClientRect();
+            const span = Math.max(1, rect.height - window.innerHeight * 0.6);
+            this.progress = Math.min(1, Math.max(0, -rect.top / span));
+
+            let active = null;
+            prose.querySelectorAll('[data-article-section]').forEach((section) => {
+                if (section.getBoundingClientRect().top < 140) active = section.id;
+            });
+            this.$root.querySelectorAll('.article-toc a').forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('href') === `#${active}`);
+            });
+        },
+    }));
+
     window.Alpine.data('listingGallery', () => ({
         active: 0,
         lightboxOpen: false,

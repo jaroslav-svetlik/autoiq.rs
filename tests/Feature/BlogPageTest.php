@@ -101,7 +101,7 @@ class BlogPageTest extends TestCase
             ->assertSee('property="og:image" content="'.url($post->coverImageUrl(absolute: true)).'"', false)
             ->assertSee('"dateModified"', false)
             ->assertSee('"BreadcrumbList"', false)
-            ->assertSee('aspect-[3/2]', false)
+            ->assertSee('aspect-[16/9]', false)
             ->assertSee('object-contain', false);
     }
 
@@ -161,7 +161,7 @@ class BlogPageTest extends TestCase
 
         $this->get(route('blog.show', $post))
             ->assertOk()
-            ->assertSee('<h2 class="font-display text-3xl font-bold leading-tight text-ink">Provera dokumentacije</h2>', false)
+            ->assertSee('<h2 id="provera-dokumentacije" data-article-section>Provera dokumentacije</h2>', false)
             ->assertSee('Da li dati kaparu pre pregleda?')
             ->assertSee('"@type": "FAQPage"', false)
             ->assertSee('"@type": "Question"', false)

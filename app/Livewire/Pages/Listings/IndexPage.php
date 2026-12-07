@@ -384,6 +384,8 @@ class IndexPage extends PageComponent
                 ? VehicleLandingPages::intro($landingPage)
                 : 'Pronađite svoj sledeći automobil. Uporedite oglase i izaberite pravi za sebe.',
             'landingHighlights' => $landingPage ? VehicleLandingPages::highlights($landingPage) : [],
+            'heroListing' => $landingPage ? null : Listing::query()->published()->whereNotNull('autoiq_score')->orderByDesc('autoiq_score')->latest('published_at')->first(),
+            'publishedCount' => Listing::query()->published()->count(),
         ]));
     }
 }
