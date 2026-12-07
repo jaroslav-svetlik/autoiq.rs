@@ -197,6 +197,7 @@
                     <div><h2>Brzi linkovi</h2>
                         <a href="{{ route('home') }}" wire:navigate>Oglasi</a>
                         <a href="{{ route('compare') }}" wire:navigate>Uporedi automobile</a>
+                        <a href="{{ route('imports') }}" wire:navigate>Uvoz automobila</a>
                         <a href="{{ route('blog.index') }}" wire:navigate>Blog i saveti</a>
                         <a href="{{ route('privacy') }}" wire:navigate>Politika privatnosti</a>
                         <a href="{{ route('terms') }}" wire:navigate>Uslovi korišćenja</a>

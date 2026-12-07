@@ -16,9 +16,11 @@ use App\Livewire\Pages\ComparePage;
 use App\Livewire\Pages\ContactPage;
 use App\Livewire\Pages\Dealers\ShowPage as DealerShowPage;
 use App\Livewire\Pages\HomePage;
+use App\Livewire\Pages\ImportGuidesPage;
 use App\Livewire\Pages\Listings\FormPage as ListingFormPage;
 use App\Livewire\Pages\Listings\IndexPage as ListingIndexPage;
 use App\Livewire\Pages\Listings\ShowPage as ListingShowPage;
+use App\Support\Seo\ImportGuides;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -28,12 +30,16 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', HomePage::class)->name('home');
 Route::get('/blog', BlogIndexPage::class)->name('blog.index');
+foreach (ImportGuides::REDIRECTS as $from => $to) {
+    Route::permanentRedirect("/blog/{$from}", "/blog/{$to}");
+}
 Route::get('/blog/{blogPost}', BlogShowPage::class)->name('blog.show');
 Route::get('/oglasi', ListingIndexPage::class)->name('listings.index');
 Route::get('/polovni-automobili/{brandSlug}/{modelSlug}', ListingIndexPage::class)->name('listings.model');
 Route::get('/auto/{listing}', ListingShowPage::class)->name('listings.show');
 Route::get('/dileri/{dealerProfile}', DealerShowPage::class)->name('dealers.show');
 Route::get('/uporedi', ComparePage::class)->name('compare');
+Route::get('/uvoz-automobila', ImportGuidesPage::class)->name('imports');
 Route::get('/kontakt', ContactPage::class)->name('contact');
 Route::view('/politika-privatnosti', 'pages.privacy')->name('privacy');
 Route::view('/uslovi-koriscenja', 'pages.terms')->name('terms');

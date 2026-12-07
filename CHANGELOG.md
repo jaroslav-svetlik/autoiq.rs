@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.234] - 2026-12-07
+
+- New `/uvoz-automobila` hub: import steps (VIN and documents, transport and customs, homologation, registration, total cost) without guessed amounts, the strongest country guides, and all indexable country guides grouped by region. Linked from the footer, sitemap and every import guide.
+- Duplicate country guides (Sweden, Slovenia, Portugal, Malta) now 301 to the stronger guide; 23 templated guides for distant markets with at most 3 Search Console impressions in 3 months are `noindex` and left out of the sitemap and hub (`App\Support\Seo\ImportGuides`). No schema migration.
+
 ## [0.1.233] - 2026-12-07
 
 - `/uporedi`: Serbian count agreement in the title and intro ("161 poređenje", not "161 poređenja"). No schema migration.

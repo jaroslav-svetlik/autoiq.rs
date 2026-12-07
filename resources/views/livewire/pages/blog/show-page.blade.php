@@ -166,6 +166,15 @@
                 @endif
             </div>
 
+            @if(\App\Support\Seo\ImportGuides::isCountryGuide($blogPost->slug) || in_array($blogPost->slug, \App\Support\Seo\ImportGuides::GENERAL_GUIDES, true))
+                <div class="panel p-6" data-imports-cta>
+                    <div class="data-kicker">Uvoz automobila</div>
+                    <h2 class="mt-2 font-display text-2xl font-bold text-ink">Koraci uvoza i druge zemlje</h2>
+                    <p class="mt-3 text-sm leading-7 text-muted">Postupak od provere VIN-a do registracije i vodiči za uvoz iz drugih zemalja na jednom mestu.</p>
+                    <a href="{{ route('imports') }}" wire:navigate class="btn-primary mt-5 block text-center">Svi vodiči za uvoz</a>
+                </div>
+            @endif
+
             @if($blogPost->category === \App\Support\Comparisons\ModelComparisonCatalog::CATEGORY)
                 <div class="panel p-6" data-compare-cta>
                     <div class="data-kicker">Uporedi automobile</div>

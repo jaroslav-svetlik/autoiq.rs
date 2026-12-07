@@ -7,6 +7,7 @@ use App\Models\BlogPost;
 use App\Models\DealerProfile;
 use App\Models\Listing;
 use App\Support\Comparisons\ModelComparisonCatalog;
+use App\Support\Seo\ImportGuides;
 use App\Support\Seo\VehicleLandingPages;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -49,6 +50,10 @@ class SitemapController extends Controller
                 'lastmod' => $this->lastmod(BlogPost::query()->published()->where('category', ModelComparisonCatalog::CATEGORY)->max('updated_at')),
             ],
             [
+                'loc' => route('imports'),
+                'lastmod' => $this->lastmod(BlogPost::query()->published()->where('slug', 'like', 'uvoz-auta-%')->max('updated_at')),
+            ],
+            [
                 'loc' => route('contact'),
             ],
             [
@@ -62,6 +67,7 @@ class SitemapController extends Controller
                 ->published()
                 ->latest('updated_at')
                 ->get()
+                ->reject(fn (BlogPost $blogPost) => ImportGuides::excludedFromIndex($blogPost->slug))
                 ->map(fn (BlogPost $blogPost) => [
                     'loc' => route('blog.show', $blogPost),
                     'lastmod' => $this->lastmod($blogPost->updated_at),

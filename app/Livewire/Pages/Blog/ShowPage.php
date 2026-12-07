@@ -6,6 +6,7 @@ use App\Livewire\Pages\PageComponent;
 use App\Models\BlogPost;
 use App\Services\BlogSeoLinkService;
 use App\Support\Seo\BlogPostSeoOverrides;
+use App\Support\Seo\ImportGuides;
 use Illuminate\Contracts\View\View;
 
 class ShowPage extends PageComponent
@@ -39,6 +40,7 @@ class ShowPage extends PageComponent
             'canonical' => route('blog.show', $this->blogPost),
             'type' => 'article',
             'image' => $this->blogPost->coverImageUrl(absolute: true),
+            'robots' => ImportGuides::isNoindex($this->blogPost->slug) ? 'noindex,follow' : 'index,follow',
         ];
     }
 
