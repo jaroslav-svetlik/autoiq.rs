@@ -575,7 +575,7 @@
 .score-meter-pointer { background: white; box-shadow: 0 0 0 2px var(--noir-surface); }
 
 /* Drive banner */
-.drive-banner { margin-top: 24px; border: 1px solid var(--noir-line); border-radius: 26px; min-height: 180px; background: linear-gradient(90deg, var(--noir-bg) 26%, #07080cd9 46%, #07080c33 85%), url('../../public/images/alpine-drive.webp') center 58% / cover; }
+.drive-banner { margin-top: 24px; border: 1px solid var(--noir-line); border-radius: 26px; min-height: 180px; background: linear-gradient(90deg, var(--noir-bg) 26%, #07080cd9 46%, #07080c33 85%), url('../../public/images/alpine-drive.webp') center 58% / cover; background-origin: border-box; background-repeat: no-repeat; }
 .drive-banner-content { padding: 30px 28px; }
 .drive-banner h2 { font: 700 26px/1.1 var(--font-display); letter-spacing: -.03em; color: white; }
 .drive-banner p { color: var(--noir-text-2); font-size: 14px; max-width: 380px; margin-top: 8px; }
