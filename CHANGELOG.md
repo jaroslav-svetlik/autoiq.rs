@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.235] - 2026-12-11
+
+- Added the reviewed December 11 create-only batch: Fiat 500 versus Micra K13, Citroen C3 II, Mitsubishi Space Star, imported-vehicle document inspection and origin-evidence market analysis.
+- Added five visually reviewed 1280x720 WebP editorial covers. No schema migration or compatibility change is required.
+
 ## [0.1.234] - 2026-12-07
 
 - New `/uvoz-automobila` hub: import steps (VIN and documents, transport and customs, homologation, registration, total cost) without guessed amounts, the strongest country guides, and all indexable country guides grouped by region. Linked from the footer, sitemap and every import guide.
